@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FF MAX: Diamond Portal</title>
+    <style>
+        :root {
+            --ff-yellow: #ffb400;
+            --ff-orange: #ff8000;
+            --ff-dark: #0d0d0d;
+            --ff-gray: #1e1e1e;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            background-color: #000;
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            display: flex; justify-content: center;
+            overflow: hidden;
+        }
+
+        .app-container {
+            width: 100%; max-width: 450px; height: 100vh;
+            background: linear-gradient(180deg, #1a1a1a 0%, #000 100%);
+            display: flex; flex-direction: column; position: relative;
+        }
+
+        .app-header {
+            padding: 50px 20px 30px; text-align: center;
+            border-bottom: 1px solid #333;
+            background: radial-gradient(circle at top, rgba(255,180,0,0.15), transparent);
+        }
+
+        .logo-text {
+            font-size: 32px; font-weight: 900; text-transform: uppercase;
+            font-style: italic; color: var(--ff-yellow);
+            text-shadow: 0 0 15px rgba(255,180,0,0.6); margin: 0;
+        }
+
+        .scroll-area { flex: 1; padding: 20px; overflow-y: auto; }
+
+        .card {
+            background: var(--ff-gray); border-radius: 15px;
+            padding: 20px; margin-bottom: 20px; border: 1px solid #333;
+        }
+
+        input, select {
+            width: 100%; background: #000; border: 1px solid #444;
+            padding: 16px; border-radius: 10px; color: var(--ff-yellow);
+            font-size: 16px; box-sizing: border-box; outline: none;
+        }
+
+        .btn-main {
+            background: linear-gradient(180deg, var(--ff-yellow) 0%, var(--ff-orange) 100%);
+            color: #000; border: none; width: 100%; padding: 20px;
+            border-radius: 12px; font-weight: 900; font-size: 20px;
+            text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 5px 0 #965312;
+        }
+
+        #loader-screen { display: none; text-align: center; }
+        .progress-bar {
+            width: 100%; height: 8px; background: #222; 
+            border-radius: 10px; margin: 30px 0; overflow: hidden;
+        }
+        .progress-fill { width: 0%; height: 100%; background: var(--ff-yellow); }
+
+        #console {
+            text-align: left; font-family: 'Courier New', monospace;
+            font-size: 12px; color: #00ff00; background: #000;
+            padding: 15px; height: 120px; border-radius: 8px; overflow: hidden;
+        }
+
+        /* PRANK OVERLAY */
+        #troll-overlay {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: black; z-index: 9999;
+            flex-direction: column; justify-content: center; align-items: center;
+        }
+        #troll-overlay img { width: 100%; max-height: 70vh; object-fit: contain; }
+        
+        .prank-title {
+            color: #ff0000;
+            font-size: 40px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="app-header">
+            <h1 class="logo-text">FREE FIRE MAX</h1>
+            <p style="color: #666; font-size: 12px; margin-top: 5px;">OFFICIAL 2026 INJECTION TOOL</p>
+        </div>
+
+        <div class="scroll-area">
+            <div id="form-ui">
+                <div class="card"><input type="number" id="uid" placeholder="Enter Player ID"></div>
+                <div class="card">
+                    <select id="pkg">
+                        <option>💎 LITE PASS </option>
+                        <option>💎 WEEKLY PASS </option>
+                        <option>💎 MONTHLY PASS</option>
+                    </select>
+                </div>
+                <button class="btn-main" onclick="start()">Claim Rewards</button>
+            </div>
+
+            <div id="loader-screen">
+                <h2 style="color: var(--ff-yellow);">INJECTING...</h2>
+                <div class="progress-bar"><div class="progress-fill" id="bar"></div></div>
+                <div id="console"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="troll-overlay">
+        <div class="prank-title">நாக்கு ! 😂</div>
+        
+        <img src="https://media1.tenor.com/m/gRQp4DXanIUAAAAd/nakku.gif">
+        
+        <audio id="troll-audio" loop>
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function start() {
+            if(document.getElementById('uid').value === "") return alert("Enter ID!");
+            
+            // Audio is "woken up" by the user's first click
+            const audio = document.getElementById('troll-audio');
+            audio.load();
+
+            document.getElementById('form-ui').style.display = 'none';
+            document.getElementById('loader-screen').style.display = 'block';
+
+            let p = 0;
+            const bar = document.getElementById('bar');
+            const con = document.getElementById('console');
+            const logs = ["Connecting Server...", "Scanning Database...", "Bypassing Security...", "Injecting Diamonds...", "Finalizing..."];
+
+            const int = setInterval(() => {
+                p += 2;
+                bar.style.width = p + "%";
+                if(p % 20 === 0) {
+                    con.innerHTML += "> " + logs[p/20 - 1] + "<br>";
+                    con.scrollTop = con.scrollHeight;
+                }
+                
+                if(p >= 100) {
+                    clearInterval(int);
+                    setTimeout(() => {
+                        document.getElementById('troll-overlay').style.display = 'flex';
+                        
+                        // Play the local song.mp3
+                        audio.play().catch(e => console.log("Playback failed."));
+                        
+                        if(window.navigator.vibrate) window.navigator.vibrate([500, 200, 500]);
+                    }, 500);
+                }
+            }, 60);
+        }
+    </script>
+</body>
+</html>
